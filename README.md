@@ -6,6 +6,8 @@
 
 **[安装 R21（0.3.9）](#安装)** · [查看配套流程](chatflows/patent-drawing-r21.yml) · [查看验证范围](#验证与使用范围)
 
+**只核对图号、必要关系和引文？** [v0.4.02 文字图单](https://github.com/Tina-patentpro/oasis-patent-drawing-dify/releases/tag/v0.4.02) 有单独的插件和流程。该版记录只覆盖文字图单，实际成图另验。
+
 ## 先选合适的操作
 
 - **确认来源**　先用「预览」，对照交底中的部件和图号。来源未明时，保留疑问，先不要补画未知结构。
@@ -18,7 +20,14 @@
 
 ## 安装
 
-**本页使用 [`dist/r21.signed.difypkg`](dist/r21.signed.difypkg)，插件版本为 `0.3.9`。** 包内 README 的 `0.3.8` 文件名属于旧版，不适用于 R21。
+**从发布页下载时，每个版本单独用一个目录。** 两个安装包内的 README 第 34、69 行都沿用了 `0.3.8` 的旧说明。请以清单版本和下列文件名为准。
+
+- [R21 工程参考 · 0.3.9](https://github.com/Tina-patentpro/oasis-patent-drawing-dify/releases/tag/v0.3.9-r21)　`r21.signed.difypkg` 配 `patent-drawing-r21.yml`，另取公钥和该页的 `SHA256SUMS`。
+- [文字图单 · 0.4.02](https://github.com/Tina-patentpro/oasis-patent-drawing-dify/releases/tag/v0.4.02)　`patent-drawing-v0402.signed.difypkg` 配 `patent-drawing-mixed-v0402.yml`，另取该页的 `SHA256SUMS`。验签公钥见 R21。
+
+在所选版本的附件目录运行 `shasum -a 256 -c SHA256SUMS`。逐项核对 `OK`，不要混用两个版本的校验清单。
+
+**从本仓库安装 R21**　请保留 `dist/` 和 `chatflows/` 的目录结构。以下步骤在仓库根目录进行。
 
 本仓库提供可移植构建。实例按签名包内容对应的插件 UID 识别。请在获准的隔离环境中使用虚构或允许公开的材料，先核对数据去向和可能产生的费用。
 
